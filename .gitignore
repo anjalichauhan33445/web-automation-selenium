@@ -20,3 +20,4 @@ dist/
 .coverage
 htmlcov/
 .ipynb_checkpoints/
+tempCodeRunnerFile.py

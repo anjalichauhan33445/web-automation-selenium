@@ -5,9 +5,15 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
+import os
 
 chrome_options = Options()
 chrome_options.add_argument("--disable-search-engine-choice-screen")
+
+download_path = os.getcwd()
+prefs = {'download.default_directory': download_path}
+
+chrome_options.add_experimental_option('prefs',prefs)
 
 service = Service("chromedriver-mac-arm64/chromedriver")
 
@@ -29,8 +35,6 @@ driver.execute_script("arguments[0].click();",login_button)
 WebDriverWait(driver, 10).until(
     EC.url_contains("profile")
 )
-
-
 
 
 
@@ -60,6 +64,28 @@ permanent_add_field.send_keys("Ice-cream Land, Near Lottie Choco Pie Street")
 
 submit_button = driver.find_element(By.ID,"submit")
 driver.execute_script("arguments[0].click();",submit_button)
+
+# download and upload 
+upload_download_field = WebDriverWait(driver, 10).until(
+    EC.element_to_be_clickable(
+        (By.XPATH, "//span[text()='Upload and Download']")
+    )
+)
+
+driver.execute_script("arguments[0].scrollIntoView();", upload_download_field)
+driver.execute_script("arguments[0].click();", upload_download_field)
+
+WebDriverWait(driver, 10).until(
+    EC.url_contains("upload-download")
+)
+
+
+print(driver.current_url)
+
+
+
+download_button = driver.find_element(By.ID, "downloadButton")
+driver.execute_script("arguments[0].click();", download_button)
 
 
 
