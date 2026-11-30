@@ -21,7 +21,8 @@ class WebAutomation:
 
         chrome_options.add_experimental_option('prefs',prefs)
 
-        service = Service("chromedriver-mac-arm64/chromedriver")
+        service = Service(os.path.join(os.path.dirname(__file__),"chromedriver-mac-arm64", "chromedriver")
+)
 
         self.driver = webdriver.Chrome(options=chrome_options,service=service)
 
